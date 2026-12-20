@@ -3,6 +3,7 @@ import type { Message } from "../types.ts";
 export class ContextWindow {
 
     private history: Message[] = [];
+    private summary = "";
     private readonly maxContextWindow: number;
 
     constructor(maxContextWindow: number = 10) {
@@ -16,14 +17,12 @@ export class ContextWindow {
     public addUserMessage(content: string): Message {
         const userMessage: Message = { role: "user", content };
         this.history.push(userMessage);
-        this.slideWindow();
         return userMessage;
     }
 
     public addAssistantMessage(content: string): Message {
         const assistantMessage: Message = { role: "assistant", content };
         this.history.push(assistantMessage);
-        this.slideWindow();
         return assistantMessage;
     }
 
@@ -31,10 +30,20 @@ export class ContextWindow {
         return this.history;
     }
 
-    public slideWindow() {
-        const limit = this.maxContextWindow * 2
-        if (this.history.length > limit) {
-            this.history = this.history.slice(-limit);
-        }
+    public getSummary() {
+        return this.summary;
+    }
+
+    public maxMessages() {
+        return this.maxContextWindow * 2;
+    }
+
+    public overflowed() {
+        return this.history.length > this.maxMessages();
+    }
+
+    public archiveOldest(count: number, summary: string) {
+        this.summary = summary;
+        this.history = this.history.slice(count);
     }
 }

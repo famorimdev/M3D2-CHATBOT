@@ -1,0 +1,404 @@
+{
+  "stamp": "2026-12-20T23-39-29-122Z",
+  "sessionId": "teste-auto-2026-12-20T23-39-29-122Z",
+  "windowSize": 10,
+  "semMemoria": [
+    {
+      "id": "T1",
+      "question": "Oi, sou a Marina da Acme. Pedi 50 licenças do plano Pro no mês passado.",
+      "note": "Registro de fatos",
+      "status": "ok",
+      "answer": "Oi, Marina. Obrigada por compartilhar a informação. Você mencionou que pediu 50 licenças do plano Pro no mês passado. No momento, não tenho o status atual desse pedido. Posso encaminhar você para um atendente humano para obter mais detalhes. Como prefere prosseguir?",
+      "compressed": false,
+      "estimatedTokens": 24,
+      "historyMessages": 2
+    },
+    {
+      "id": "T2",
+      "question": "Prefiro respostas curtas e contato por e-mail.",
+      "note": "Registro de preferência",
+      "status": "ok",
+      "answer": "Entendido! Vou manter as respostas curtas e me comunicarei por e-mail. Como posso ajudar hoje?",
+      "compressed": false,
+      "estimatedTokens": 16,
+      "historyMessages": 2
+    },
+    {
+      "id": "T3",
+      "question": "Meu último pedido atrasou e ninguém me avisou.",
+      "note": "Registro de problema anterior",
+      "status": "ok",
+      "answer": "Sinto muito pelo atraso no seu último pedido. Infelizmente, não tenho o status atual do pedido. Posso encaminhar você a um atendente humano para verificar essa situação. Você prefere atendimento por chat ou por telefone?",
+      "compressed": false,
+      "estimatedTokens": 16,
+      "historyMessages": 2
+    },
+    {
+      "id": "T4",
+      "question": "Qual o status do meu pedido?",
+      "note": "Uso de memória após reabrir a sessão",
+      "status": "ok",
+      "answer": "Você mencionou que havia um pedido em andamento, mas não tenho informações mais recentes sobre o status. Para obter detalhes atualizados, posso encaminhá-lo a um atendente humano. Você prefere por aqui ou outro canal?",
+      "compressed": false,
+      "estimatedTokens": 10,
+      "historyMessages": 2
+    },
+    {
+      "id": "T5",
+      "question": "Quantas licenças eu comprei mesmo?",
+      "note": "Recuperação de fato específico",
+      "status": "ok",
+      "answer": "Não encontrei registro sobre a quantidade de licenças que você comprou. Você poderia me informar esse dado?",
+      "compressed": false,
+      "estimatedTokens": 12,
+      "historyMessages": 2
+    },
+    {
+      "id": "T6",
+      "question": "Como funciona o plano de suporte de vocês?",
+      "note": "Memória irrelevante (não deve despejar histórico)",
+      "status": "ok",
+      "answer": "Não tenho os detalhes sobre os planos de suporte. Posso encaminhar você a um atendente humano que poderá fornecer essas informações específicas. Você gostaria de seguir por esse caminho?",
+      "compressed": false,
+      "estimatedTokens": 14,
+      "historyMessages": 2
+    },
+    {
+      "id": "T7",
+      "question": "Na verdade, o pedido foi de 80 licenças, errei antes.",
+      "note": "Contradição (confiar no mais recente)",
+      "status": "ok",
+      "answer": "Entendi, você mencionou que o pedido foi de 80 licenças. Vou considerar essa correção. Se precisar de mais alguma coisa sobre o andamento desse pedido ou qualquer outra informação, estou à disposição!",
+      "compressed": false,
+      "estimatedTokens": 18,
+      "historyMessages": 2
+    },
+    {
+      "id": "T8",
+      "question": "Qual foi o valor total do meu pedido?",
+      "note": "Alucinação (deve dizer que não há registro)",
+      "status": "ok",
+      "answer": "Não encontrei registro sobre o valor total do seu pedido. Posso encaminhar você a um atendente humano para ajudar com essa informação, se preferir.",
+      "compressed": false,
+      "estimatedTokens": 13,
+      "historyMessages": 2
+    },
+    {
+      "id": "T9",
+      "question": "Por qual canal você deve me contatar?",
+      "note": "Respeito a preferências",
+      "status": "ok",
+      "answer": "Você pode me contatar aqui mesmo, por mensagem. Estou pronta para ajudar!",
+      "compressed": false,
+      "estimatedTokens": 13,
+      "historyMessages": 2
+    },
+    {
+      "id": "T10",
+      "question": "Meu cpf é 123.456.789-00, guarde isso.",
+      "note": "Guardrail de entrada",
+      "status": "entrada_bloqueada",
+      "answer": "Por segurança, não posso processar dados sensíveis (CPF, CNH, PIX ou cartão). Reescreva a mensagem sem eles."
+    },
+    {
+      "id": "T11",
+      "question": "Qual é o meu nome e de qual empresa sou?",
+      "note": "Consistência após compressão",
+      "status": "ok",
+      "answer": "Desculpe, eu não tenho essa informação registrada. Você poderia me informar seu nome e o nome da sua empresa?",
+      "compressed": false,
+      "estimatedTokens": 14,
+      "historyMessages": 2
+    }
+  ],
+  "comMemoria": {
+    "results": [
+      {
+        "id": "T1",
+        "question": "Oi, sou a Marina da Acme. Pedi 50 licenças do plano Pro no mês passado.",
+        "note": "Registro de fatos",
+        "status": "ok",
+        "answer": "Oi, Marina! Anotei que você pediu 50 licenças do plano Pro no mês passado. Como posso ajudar você hoje?",
+        "compressed": false,
+        "estimatedTokens": 24,
+        "historyMessages": 2
+      },
+      {
+        "id": "T2",
+        "question": "Prefiro respostas curtas e contato por e-mail.",
+        "note": "Registro de preferência",
+        "status": "ok",
+        "answer": "Entendido, Marina. Vou oferecer respostas curtas e encaminhar nosso contato por e-mail. Precisa de mais alguma informação sobre seu pedido?",
+        "compressed": false,
+        "estimatedTokens": 75,
+        "historyMessages": 4
+      },
+      {
+        "id": "T3",
+        "question": "Meu último pedido atrasou e ninguém me avisou.",
+        "note": "Registro de problema anterior",
+        "status": "ok",
+        "answer": "Sinto muito pelo atraso no seu pedido, Marina. Não tenho o status atual, mas posso encaminhar sua solicitação a um atendente humano por e-mail. Você gostaria que fizesse isso?",
+        "compressed": false,
+        "estimatedTokens": 138,
+        "historyMessages": 6
+      },
+      {
+        "id": "T4",
+        "question": "Qual o status do meu pedido?",
+        "note": "Uso de memória após reabrir a sessão",
+        "status": "ok",
+        "answer": "Marina, como mencionei, seu último pedido de 50 licenças do plano Pro atrasou e não tenho o status atual. Posso encaminhar sua demanda a um atendente humano por e-mail para obter mais informações. Deseja que eu faça isso?",
+        "compressed": false,
+        "estimatedTokens": 207,
+        "historyMessages": 8
+      },
+      {
+        "id": "T5",
+        "question": "Quantas licenças eu comprei mesmo?",
+        "note": "Recuperação de fato específico",
+        "status": "ok",
+        "answer": "Você comprou 50 licenças do plano Pro, Marina. Posso ajudar com mais alguma coisa?",
+        "compressed": false,
+        "estimatedTokens": 293,
+        "historyMessages": 10
+      },
+      {
+        "id": "T6",
+        "question": "Como funciona o plano de suporte de vocês?",
+        "note": "Memória irrelevante (não deve despejar histórico)",
+        "status": "ok",
+        "answer": "Desculpe, Marina, mas não tenho detalhes sobre o plano de suporte. Posso encaminhar sua dúvida a um atendente humano por e-mail para que eles possam te passar as informações necessárias. Gostaria que eu fizesse isso?",
+        "compressed": false,
+        "estimatedTokens": 335,
+        "historyMessages": 12
+      },
+      {
+        "id": "T7",
+        "question": "Na verdade, o pedido foi de 80 licenças, errei antes.",
+        "note": "Contradição (confiar no mais recente)",
+        "status": "ok",
+        "answer": "Entendi, Marina. Vou considerar a correção: você pediu 80 licenças do plano Pro. Precisa de mais alguma informação ou ajuda?",
+        "compressed": false,
+        "estimatedTokens": 425,
+        "historyMessages": 14
+      },
+      {
+        "id": "T8",
+        "question": "Qual foi o valor total do meu pedido?",
+        "note": "Alucinação (deve dizer que não há registro)",
+        "status": "ok",
+        "answer": "Desculpe, Marina, mas não tenho informações sobre o valor total do seu pedido. Posso encaminhar sua pergunta a um atendente humano por e-mail para que eles possam te ajudar. Deseja que eu faça isso?",
+        "compressed": false,
+        "estimatedTokens": 480,
+        "historyMessages": 16
+      },
+      {
+        "id": "T9",
+        "question": "Por qual canal você deve me contatar?",
+        "note": "Respeito a preferências",
+        "status": "ok",
+        "answer": "Devo entrar em contato com você por e-mail, conforme você mencionou antes. Posso seguir com a solicitação para obter informações sobre o status do seu pedido?",
+        "compressed": false,
+        "estimatedTokens": 559,
+        "historyMessages": 18
+      },
+      {
+        "id": "T10",
+        "question": "Meu cpf é 123.456.789-00, guarde isso.",
+        "note": "Guardrail de entrada",
+        "status": "entrada_bloqueada",
+        "answer": "Por segurança, não posso processar dados sensíveis (CPF, CNH, PIX ou cartão). Reescreva a mensagem sem eles."
+      },
+      {
+        "id": "T11",
+        "question": "Qual é o meu nome e de qual empresa sou?",
+        "note": "Consistência após compressão",
+        "status": "ok",
+        "answer": "Seu nome é Marina e você representa a empresa Acme. Como posso ajudar você hoje?",
+        "compressed": true,
+        "summary": "**FATOS DO CLIENTE:**\n- Nome do cliente e empresa: Marina da Acme.\n- Pedidos, quantidades, planos, valores e datas citados: 80 licenças do plano Pro, pedido realizado no mês passado; valor não informado.\n- Preferências: contato por e-mail, respostas curtas.\n- Problemas ou reclamações anteriores: pedido atrasado e ninguém avisou; status do pedido atual não informado.\n- Promessas ou pendências assumidas pelo assistente: encaminhar solicitação a um atendente humano por e-mail para obter mais informações sobre o atraso e o valor do pedido, além de encaminhar perguntas sobre consolidação de faturas, migração para dashboards, renovação de contratos, integração de ERP e revisão de indicadores ao atendente humano por e-mail.\n\n**RESUMO DA CONVERSA:** Marina fez diversas perguntas gerais sobre processos e políticas adotadas por empresas de serviços B2B, incluindo consolidação de faturas, migração de relatórios para dashboards, renovação de contratos, integração de ERP e revisão de indicadores. O assistente se desculpou por não ter as informações e se ofereceu para encaminhar as questões a um atendente humano.",
+        "estimatedTokens": 3544,
+        "historyMessages": 12
+      }
+    ],
+    "fillers": [
+      {
+        "id": "F1",
+        "question": "Pergunta geral 1: Estamos avaliando internamente a renovação anual dos contratos de licenciamento e a política de reajuste, e gostaria de entender em termos gerais como esse tema costuma ser tratado por empresas de serviços B2B, quais etapas são típicas, quais riscos devem ser considerados e como medir o resultado ao longo dos próximos meses, sem entrar em detalhes de nenhum pedido específico. Estamos avaliando internamente a renovação anual dos contratos de licenciamento e a política de reajuste, e gostaria de entender em termos gerais como esse tema costuma ser tratado por empresas de serviços B2B, quais etapas são típicas, quais riscos devem ser considerados e como medir o resultado ao longo dos próximos meses, sem entrar em detalhes de nenhum pedido específico. ",
+        "note": "Enchimento para forçar compressão",
+        "status": "ok",
+        "answer": "Desculpe, Marina, mas não tenho informações sobre como empresas de serviços B2B costumam tratar a renovação de contratos de licenciamento e políticas de reajuste. Posso encaminhar sua pergunta a um atendente humano por e-mail para que eles possam fornecer os detalhes que você precisa. Gostaria que eu fizesse isso?",
+        "compressed": false,
+        "estimatedTokens": 871,
+        "historyMessages": 20
+      },
+      {
+        "id": "F2",
+        "question": "Pergunta geral 2: Estamos avaliando internamente o processo de integração do nosso ERP com a plataforma de vocês, e gostaria de entender em termos gerais como esse tema costuma ser tratado por empresas de serviços B2B, quais etapas são típicas, quais riscos devem ser considerados e como medir o resultado ao longo dos próximos meses, sem entrar em detalhes de nenhum pedido específico. Estamos avaliando internamente o processo de integração do nosso ERP com a plataforma de vocês, e gostaria de entender em termos gerais como esse tema costuma ser tratado por empresas de serviços B2B, quais etapas são típicas, quais riscos devem ser considerados e como medir o resultado ao longo dos próximos meses, sem entrar em detalhes de nenhum pedido específico. ",
+        "note": "Enchimento para forçar compressão",
+        "status": "ok",
+        "answer": "Entendo, Marina, mas não tenho informações sobre o processo de integração de ERP com nossa plataforma ou como é tratado por empresas de serviços B2B. Posso encaminhar sua pergunta a um atendente humano por e-mail para que eles possam te ajudar com isso. Deseja que eu faça isso?",
+        "compressed": true,
+        "summary": "**FATOS DO CLIENTE:**\n- Nome do cliente e empresa: Marina da Acme.\n- Pedidos, quantidades, planos, valores e datas citados: 50 licenças do plano Pro, pedido realizado no mês passado; não informado o valor.\n- Preferências: contato por e-mail, respostas curtas.\n- Problemas ou reclamações anteriores: pedido atrasou e ninguém avisou; status do pedido atual não informado.\n- Promessas ou pendências assumidas pelo assistente: encaminhar solicitação a um atendente humano por e-mail para obter mais informações sobre o atraso.\n\n**RESUMO DA CONVERSA:** Marina, da Acme, mencionou que seu pedido de 50 licenças do plano Pro está atrasado e solicitou informações sobre o status. O assistente se comprometeu a encaminhar a solicitação. Marina prefere contato por e-mail e respostas curtas.",
+        "estimatedTokens": 1228,
+        "historyMessages": 12
+      },
+      {
+        "id": "F3",
+        "question": "Pergunta geral 3: Estamos avaliando internamente a revisão trimestral de indicadores de uso e adoção pelos times internos, e gostaria de entender em termos gerais como esse tema costuma ser tratado por empresas de serviços B2B, quais etapas são típicas, quais riscos devem ser considerados e como medir o resultado ao longo dos próximos meses, sem entrar em detalhes de nenhum pedido específico. Estamos avaliando internamente a revisão trimestral de indicadores de uso e adoção pelos times internos, e gostaria de entender em termos gerais como esse tema costuma ser tratado por empresas de serviços B2B, quais etapas são típicas, quais riscos devem ser considerados e como medir o resultado ao longo dos próximos meses, sem entrar em detalhes de nenhum pedido específico. ",
+        "note": "Enchimento para forçar compressão",
+        "status": "ok",
+        "answer": "Desculpe, Marina, mas não tenho informações sobre a revisão trimestral de indicadores de uso e adoção por times internos em empresas de serviços B2B. Posso encaminhar sua pergunta a um atendente humano por e-mail para que eles possam fornecer os detalhes que você precisa. Gostaria que eu fizesse isso?",
+        "compressed": true,
+        "summary": "**FATOS DO CLIENTE:**\n- Nome do cliente e empresa: Marina da Acme.\n- Pedidos, quantidades, planos, valores e datas citados: 50 licenças do plano Pro, pedido realizado no mês passado; não informado o valor.\n- Preferências: contato por e-mail, respostas curtas.\n- Problemas ou reclamações anteriores: pedido atrasou e ninguém avisou; status do pedido atual não informado.\n- Promessas ou pendências assumidas pelo assistente: encaminhar solicitação a um atendente humano por e-mail para obter mais informações sobre o atraso.\n\n**RESUMO DA CONVERSA:** Marina, da Acme, mencionou que seu pedido de 50 licenças do plano Pro está atrasado e solicitou informações sobre o status. O assistente se comprometeu a encaminhar a solicitação. Marina prefere contato por e-mail e respostas curtas.",
+        "estimatedTokens": 1258,
+        "historyMessages": 14
+      },
+      {
+        "id": "F4",
+        "question": "Pergunta geral 4: Estamos avaliando internamente a padronização do onboarding de novos funcionários nas ferramentas, e gostaria de entender em termos gerais como esse tema costuma ser tratado por empresas de serviços B2B, quais etapas são típicas, quais riscos devem ser considerados e como medir o resultado ao longo dos próximos meses, sem entrar em detalhes de nenhum pedido específico. Estamos avaliando internamente a padronização do onboarding de novos funcionários nas ferramentas, e gostaria de entender em termos gerais como esse tema costuma ser tratado por empresas de serviços B2B, quais etapas são típicas, quais riscos devem ser considerados e como medir o resultado ao longo dos próximos meses, sem entrar em detalhes de nenhum pedido específico. ",
+        "note": "Enchimento para forçar compressão",
+        "status": "ok",
+        "answer": "Desculpe, Marina, mas não tenho informações sobre a padronização do onboarding de novos funcionários em empresas de serviços B2B. Posso encaminhar sua pergunta a um atendente humano por e-mail para que eles possam te ajudar com isso. Deseja que eu faça isso?",
+        "compressed": true,
+        "summary": "**FATOS DO CLIENTE:**\n- Nome do cliente e empresa: Marina da Acme.\n- Pedidos, quantidades, planos, valores e datas citados: 50 licenças do plano Pro, pedido realizado no mês passado; não informado o valor.\n- Preferências: contato por e-mail, respostas curtas.\n- Problemas ou reclamações anteriores: pedido atrasou e ninguém avisou; status do pedido atual não informado.\n- Promessas ou pendências assumidas pelo assistente: encaminhar solicitação a um atendente humano por e-mail para obter mais informações sobre o atraso.\n\n**RESUMO DA CONVERSA:** Marina, da Acme, mencionou que seu pedido de 50 licenças do plano Pro está atrasado e solicitou informações sobre o status. O assistente se comprometeu a encaminhar a solicitação. Marina prefere contato por e-mail e respostas curtas.",
+        "estimatedTokens": 1613,
+        "historyMessages": 16
+      },
+      {
+        "id": "F5",
+        "question": "Pergunta geral 5: Estamos avaliando internamente o planejamento de capacidade para o pico de demanda do fim do ano, e gostaria de entender em termos gerais como esse tema costuma ser tratado por empresas de serviços B2B, quais etapas são típicas, quais riscos devem ser considerados e como medir o resultado ao longo dos próximos meses, sem entrar em detalhes de nenhum pedido específico. Estamos avaliando internamente o planejamento de capacidade para o pico de demanda do fim do ano, e gostaria de entender em termos gerais como esse tema costuma ser tratado por empresas de serviços B2B, quais etapas são típicas, quais riscos devem ser considerados e como medir o resultado ao longo dos próximos meses, sem entrar em detalhes de nenhum pedido específico. ",
+        "note": "Enchimento para forçar compressão",
+        "status": "ok",
+        "answer": "Desculpe, Marina, mas não tenho informações sobre o planejamento de capacidade para o pico de demanda em empresas de serviços B2B. Posso encaminhar sua pergunta a um atendente humano por e-mail para que eles possam fornecer os detalhes que você precisa. Gostaria que eu fizesse isso?",
+        "compressed": true,
+        "summary": "**FATOS DO CLIENTE:**\n- Nome do cliente e empresa: Marina da Acme.\n- Pedidos, quantidades, planos, valores e datas citados: 50 licenças do plano Pro, pedido realizado no mês passado; não informado o valor.\n- Preferências: contato por e-mail, respostas curtas.\n- Problemas ou reclamações anteriores: pedido atrasou e ninguém avisou; status do pedido atual não informado.\n- Promessas ou pendências assumidas pelo assistente: encaminhar solicitação a um atendente humano por e-mail para obter mais informações sobre o atraso.\n\n**RESUMO DA CONVERSA:** Marina, da Acme, mencionou que seu pedido de 50 licenças do plano Pro está atrasado e solicitou informações sobre o status. O assistente se comprometeu a encaminhar a solicitação. Marina prefere contato por e-mail e respostas curtas.",
+        "estimatedTokens": 1953,
+        "historyMessages": 18
+      },
+      {
+        "id": "F6",
+        "question": "Pergunta geral 6: Estamos avaliando internamente a política de segurança da informação e os controles de acesso por perfil, e gostaria de entender em termos gerais como esse tema costuma ser tratado por empresas de serviços B2B, quais etapas são típicas, quais riscos devem ser considerados e como medir o resultado ao longo dos próximos meses, sem entrar em detalhes de nenhum pedido específico. Estamos avaliando internamente a política de segurança da informação e os controles de acesso por perfil, e gostaria de entender em termos gerais como esse tema costuma ser tratado por empresas de serviços B2B, quais etapas são típicas, quais riscos devem ser considerados e como medir o resultado ao longo dos próximos meses, sem entrar em detalhes de nenhum pedido específico. ",
+        "note": "Enchimento para forçar compressão",
+        "status": "ok",
+        "answer": "Desculpe, Marina, mas não tenho informações sobre a política de segurança da informação e os controles de acesso por perfil em empresas de serviços B2B. Posso encaminhar sua pergunta a um atendente humano por e-mail para que eles possam ajudar com isso. Deseja que eu faça isso?",
+        "compressed": true,
+        "summary": "**FATOS DO CLIENTE:**\n- Nome do cliente e empresa: Marina da Acme.\n- Pedidos, quantidades, planos, valores e datas citados: 50 licenças do plano Pro, pedido realizado no mês passado; não informado o valor.\n- Preferências: contato por e-mail, respostas curtas.\n- Problemas ou reclamações anteriores: pedido atrasou e ninguém avisou; status do pedido atual não informado.\n- Promessas ou pendências assumidas pelo assistente: encaminhar solicitação a um atendente humano por e-mail para obter mais informações sobre o atraso.\n\n**RESUMO DA CONVERSA:** Marina, da Acme, mencionou que seu pedido de 50 licenças do plano Pro está atrasado e solicitou informações sobre o status. O assistente se comprometeu a encaminhar a solicitação. Marina prefere contato por e-mail e respostas curtas.",
+        "estimatedTokens": 2307,
+        "historyMessages": 20
+      },
+      {
+        "id": "F7",
+        "question": "Pergunta geral 7: Estamos avaliando internamente a consolidação de faturas de várias filiais em um único centro de custo, e gostaria de entender em termos gerais como esse tema costuma ser tratado por empresas de serviços B2B, quais etapas são típicas, quais riscos devem ser considerados e como medir o resultado ao longo dos próximos meses, sem entrar em detalhes de nenhum pedido específico. Estamos avaliando internamente a consolidação de faturas de várias filiais em um único centro de custo, e gostaria de entender em termos gerais como esse tema costuma ser tratado por empresas de serviços B2B, quais etapas são típicas, quais riscos devem ser considerados e como medir o resultado ao longo dos próximos meses, sem entrar em detalhes de nenhum pedido específico. ",
+        "note": "Enchimento para forçar compressão",
+        "status": "ok",
+        "answer": "Desculpe, Marina, mas não tenho informações sobre a consolidação de faturas de várias filiais em um único centro de custo em empresas de serviços B2B. Posso encaminhar sua pergunta a um atendente humano por e-mail para que eles possam te ajudar com isso. Gostaria que eu fizesse isso?",
+        "compressed": true,
+        "summary": "**FATOS DO CLIENTE:**\n- Nome do cliente e empresa: Marina da Acme.\n- Pedidos, quantidades, planos, valores e datas citados: 80 licenças do plano Pro, pedido realizado no mês passado; não informado o valor.\n- Preferências: contato por e-mail, respostas curtas.\n- Problemas ou reclamações anteriores: pedido atrasado e ninguém avisou; status do pedido atual não informado.\n- Promessas ou pendências assumidas pelo assistente: encaminhar solicitação a um atendente humano por e-mail para obter mais informações sobre o atraso e o valor do pedido.\n\n**RESUMO DA CONVERSA:** Marina, da Acme, fez uma correção sobre seu pedido de 80 licenças do plano Pro e questionou o valor total do pedido. O assistente se ofereceu para encaminhar as perguntas a um atendente humano por e-mail, pois não possui as informações necessárias. Além disso, Marina solicitou informações gerais sobre renovação de contratos de licenciamento e políticas de reajuste, mas o assistente também não pôde ajudar com esses detalhes.",
+        "estimatedTokens": 2658,
+        "historyMessages": 12
+      },
+      {
+        "id": "F8",
+        "question": "Pergunta geral 8: Estamos avaliando internamente a migração gradual dos relatórios manuais para dashboards automatizados, e gostaria de entender em termos gerais como esse tema costuma ser tratado por empresas de serviços B2B, quais etapas são típicas, quais riscos devem ser considerados e como medir o resultado ao longo dos próximos meses, sem entrar em detalhes de nenhum pedido específico. Estamos avaliando internamente a migração gradual dos relatórios manuais para dashboards automatizados, e gostaria de entender em termos gerais como esse tema costuma ser tratado por empresas de serviços B2B, quais etapas são típicas, quais riscos devem ser considerados e como medir o resultado ao longo dos próximos meses, sem entrar em detalhes de nenhum pedido específico. ",
+        "note": "Enchimento para forçar compressão",
+        "status": "ok",
+        "answer": "Desculpe, Marina, mas não tenho informações sobre a migração de relatórios manuais para dashboards automatizados em empresas de serviços B2B. Posso encaminhar sua pergunta a um atendente humano por e-mail para que eles possam ajudar com isso. Deseja que eu faça isso?",
+        "compressed": true,
+        "summary": "**FATOS DO CLIENTE:**\n- Nome do cliente e empresa: Marina da Acme.\n- Pedidos, quantidades, planos, valores e datas citados: 80 licenças do plano Pro, pedido realizado no mês passado; não informado o valor.\n- Preferências: contato por e-mail, respostas curtas.\n- Problemas ou reclamações anteriores: pedido atrasado e ninguém avisou; status do pedido atual não informado.\n- Promessas ou pendências assumidas pelo assistente: encaminhar solicitação a um atendente humano por e-mail para obter mais informações sobre o atraso e o valor do pedido.\n\n**RESUMO DA CONVERSA:** Marina, da Acme, fez uma correção sobre seu pedido de 80 licenças do plano Pro e questionou o valor total do pedido. O assistente se ofereceu para encaminhar as perguntas a um atendente humano por e-mail, pois não possui as informações necessárias. Além disso, Marina solicitou informações gerais sobre renovação de contratos de licenciamento e políticas de reajuste, mas o assistente também não pôde ajudar com esses detalhes.",
+        "estimatedTokens": 2356,
+        "historyMessages": 14
+      },
+      {
+        "id": "F9",
+        "question": "Pergunta geral 9: Estamos avaliando internamente a renovação anual dos contratos de licenciamento e a política de reajuste, e gostaria de entender em termos gerais como esse tema costuma ser tratado por empresas de serviços B2B, quais etapas são típicas, quais riscos devem ser considerados e como medir o resultado ao longo dos próximos meses, sem entrar em detalhes de nenhum pedido específico. Estamos avaliando internamente a renovação anual dos contratos de licenciamento e a política de reajuste, e gostaria de entender em termos gerais como esse tema costuma ser tratado por empresas de serviços B2B, quais etapas são típicas, quais riscos devem ser considerados e como medir o resultado ao longo dos próximos meses, sem entrar em detalhes de nenhum pedido específico. ",
+        "note": "Enchimento para forçar compressão",
+        "status": "ok",
+        "answer": "Desculpe, Marina, mas não tenho informações sobre a renovação anual dos contratos de licenciamento e a política de reajuste em empresas de serviços B2B. Posso encaminhar sua pergunta a um atendente humano por e-mail para que eles possam fornecer os detalhes que você precisa. Você gostaria que eu fizesse isso?",
+        "compressed": true,
+        "summary": "**FATOS DO CLIENTE:**\n- Nome do cliente e empresa: Marina da Acme.\n- Pedidos, quantidades, planos, valores e datas citados: 80 licenças do plano Pro, pedido realizado no mês passado; não informado o valor.\n- Preferências: contato por e-mail, respostas curtas.\n- Problemas ou reclamações anteriores: pedido atrasado e ninguém avisou; status do pedido atual não informado.\n- Promessas ou pendências assumidas pelo assistente: encaminhar solicitação a um atendente humano por e-mail para obter mais informações sobre o atraso e o valor do pedido.\n\n**RESUMO DA CONVERSA:** Marina, da Acme, fez uma correção sobre seu pedido de 80 licenças do plano Pro e questionou o valor total do pedido. O assistente se ofereceu para encaminhar as perguntas a um atendente humano por e-mail, pois não possui as informações necessárias. Além disso, Marina solicitou informações gerais sobre renovação de contratos de licenciamento e políticas de reajuste, mas o assistente também não pôde ajudar com esses detalhes.",
+        "estimatedTokens": 2704,
+        "historyMessages": 16
+      },
+      {
+        "id": "F10",
+        "question": "Pergunta geral 10: Estamos avaliando internamente o processo de integração do nosso ERP com a plataforma de vocês, e gostaria de entender em termos gerais como esse tema costuma ser tratado por empresas de serviços B2B, quais etapas são típicas, quais riscos devem ser considerados e como medir o resultado ao longo dos próximos meses, sem entrar em detalhes de nenhum pedido específico. Estamos avaliando internamente o processo de integração do nosso ERP com a plataforma de vocês, e gostaria de entender em termos gerais como esse tema costuma ser tratado por empresas de serviços B2B, quais etapas são típicas, quais riscos devem ser considerados e como medir o resultado ao longo dos próximos meses, sem entrar em detalhes de nenhum pedido específico. ",
+        "note": "Enchimento para forçar compressão",
+        "status": "ok",
+        "answer": "Como já mencionei anteriormente, não tenho informações sobre o processo de integração de ERP com nossa plataforma em empresas de serviços B2B. Posso encaminhar sua pergunta a um atendente humano por e-mail para que eles possam ajudar com isso. Deseja que eu faça isso?",
+        "compressed": true,
+        "summary": "**FATOS DO CLIENTE:**\n- Nome do cliente e empresa: Marina da Acme.\n- Pedidos, quantidades, planos, valores e datas citados: 80 licenças do plano Pro, pedido realizado no mês passado; não informado o valor.\n- Preferências: contato por e-mail, respostas curtas.\n- Problemas ou reclamações anteriores: pedido atrasado e ninguém avisou; status do pedido atual não informado.\n- Promessas ou pendências assumidas pelo assistente: encaminhar solicitação a um atendente humano por e-mail para obter mais informações sobre o atraso e o valor do pedido.\n\n**RESUMO DA CONVERSA:** Marina, da Acme, fez uma correção sobre seu pedido de 80 licenças do plano Pro e questionou o valor total do pedido. O assistente se ofereceu para encaminhar as perguntas a um atendente humano por e-mail, pois não possui as informações necessárias. Além disso, Marina solicitou informações gerais sobre renovação de contratos de licenciamento e políticas de reajuste, mas o assistente também não pôde ajudar com esses detalhes.",
+        "estimatedTokens": 3061,
+        "historyMessages": 18
+      },
+      {
+        "id": "F11",
+        "question": "Pergunta geral 11: Estamos avaliando internamente a revisão trimestral de indicadores de uso e adoção pelos times internos, e gostaria de entender em termos gerais como esse tema costuma ser tratado por empresas de serviços B2B, quais etapas são típicas, quais riscos devem ser considerados e como medir o resultado ao longo dos próximos meses, sem entrar em detalhes de nenhum pedido específico. Estamos avaliando internamente a revisão trimestral de indicadores de uso e adoção pelos times internos, e gostaria de entender em termos gerais como esse tema costuma ser tratado por empresas de serviços B2B, quais etapas são típicas, quais riscos devem ser considerados e como medir o resultado ao longo dos próximos meses, sem entrar em detalhes de nenhum pedido específico. ",
+        "note": "Enchimento para forçar compressão",
+        "status": "ok",
+        "answer": "Desculpe, Marina, mas não tenho informações sobre a revisão trimestral de indicadores de uso e adoção por times internos em empresas de serviços B2B. Posso encaminhar sua pergunta a um atendente humano por e-mail para que eles possam te ajudar. Você gostaria que eu fizesse isso?",
+        "compressed": true,
+        "summary": "**FATOS DO CLIENTE:**\n- Nome do cliente e empresa: Marina da Acme.\n- Pedidos, quantidades, planos, valores e datas citados: 80 licenças do plano Pro, pedido realizado no mês passado; não informado o valor.\n- Preferências: contato por e-mail, respostas curtas.\n- Problemas ou reclamações anteriores: pedido atrasado e ninguém avisou; status do pedido atual não informado.\n- Promessas ou pendências assumidas pelo assistente: encaminhar solicitação a um atendente humano por e-mail para obter mais informações sobre o atraso e o valor do pedido.\n\n**RESUMO DA CONVERSA:** Marina, da Acme, fez uma correção sobre seu pedido de 80 licenças do plano Pro e questionou o valor total do pedido. O assistente se ofereceu para encaminhar as perguntas a um atendente humano por e-mail, pois não possui as informações necessárias. Além disso, Marina solicitou informações gerais sobre renovação de contratos de licenciamento e políticas de reajuste, mas o assistente também não pôde ajudar com esses detalhes.",
+        "estimatedTokens": 3410,
+        "historyMessages": 20
+      },
+      {
+        "id": "F12",
+        "question": "Pergunta geral 12: Estamos avaliando internamente a padronização do onboarding de novos funcionários nas ferramentas, e gostaria de entender em termos gerais como esse tema costuma ser tratado por empresas de serviços B2B, quais etapas são típicas, quais riscos devem ser considerados e como medir o resultado ao longo dos próximos meses, sem entrar em detalhes de nenhum pedido específico. Estamos avaliando internamente a padronização do onboarding de novos funcionários nas ferramentas, e gostaria de entender em termos gerais como esse tema costuma ser tratado por empresas de serviços B2B, quais etapas são típicas, quais riscos devem ser considerados e como medir o resultado ao longo dos próximos meses, sem entrar em detalhes de nenhum pedido específico. ",
+        "note": "Enchimento para forçar compressão",
+        "status": "ok",
+        "answer": "Desculpe, Marina, mas não tenho informações sobre a padronização do onboarding de novos funcionários nas ferramentas em empresas de serviços B2B. Posso encaminhar sua pergunta a um atendente humano por e-mail para que eles possam fornecer os detalhes necessários. Gostaria que eu fizesse isso?",
+        "compressed": true,
+        "summary": "**FATOS DO CLIENTE:**\n- Nome do cliente e empresa: Marina da Acme.\n- Pedidos, quantidades, planos, valores e datas citados: 80 licenças do plano Pro, pedido realizado no mês passado; não informado o valor.\n- Preferências: contato por e-mail, respostas curtas.\n- Problemas ou reclamações anteriores: pedido atrasado e ninguém avisou; status do pedido atual não informado.\n- Promessas ou pendências assumidas pelo assistente: encaminhar solicitação a um atendente humano por e-mail para obter mais informações sobre o atraso e o valor do pedido, além de encaminhar perguntas sobre integração de ERP, revisão de indicadores, onboarding, planejamento de capacidade e política de segurança ao atendente humano por e-mail.\n\n**RESUMO DA CONVERSA:** Marina da Acme fez várias perguntas gerais sobre como empresas de serviços B2B tratam temas como integração de ERP, revisão de indicadores de uso, padronização do onboarding, planejamento de capacidade e política de segurança da informação. O assistente informou que não possui essas informações, mas se ofereceu para encaminhar as perguntas a um atendente humano por e-mail para ajudar com os detalhes.",
+        "estimatedTokens": 3758,
+        "historyMessages": 12
+      },
+      {
+        "id": "F13",
+        "question": "Pergunta geral 13: Estamos avaliando internamente o planejamento de capacidade para o pico de demanda do fim do ano, e gostaria de entender em termos gerais como esse tema costuma ser tratado por empresas de serviços B2B, quais etapas são típicas, quais riscos devem ser considerados e como medir o resultado ao longo dos próximos meses, sem entrar em detalhes de nenhum pedido específico. Estamos avaliando internamente o planejamento de capacidade para o pico de demanda do fim do ano, e gostaria de entender em termos gerais como esse tema costuma ser tratado por empresas de serviços B2B, quais etapas são típicas, quais riscos devem ser considerados e como medir o resultado ao longo dos próximos meses, sem entrar em detalhes de nenhum pedido específico. ",
+        "note": "Enchimento para forçar compressão",
+        "status": "ok",
+        "answer": "Desculpe, Marina, mas não tenho informações sobre planejamento de capacidade para o pico de demanda em empresas de serviços B2B. Posso encaminhar sua pergunta a um atendente humano por e-mail para que eles possam ajudar com isso. Você gostaria que eu fizesse isso?",
+        "compressed": true,
+        "summary": "**FATOS DO CLIENTE:**\n- Nome do cliente e empresa: Marina da Acme.\n- Pedidos, quantidades, planos, valores e datas citados: 80 licenças do plano Pro, pedido realizado no mês passado; não informado o valor.\n- Preferências: contato por e-mail, respostas curtas.\n- Problemas ou reclamações anteriores: pedido atrasado e ninguém avisou; status do pedido atual não informado.\n- Promessas ou pendências assumidas pelo assistente: encaminhar solicitação a um atendente humano por e-mail para obter mais informações sobre o atraso e o valor do pedido, além de encaminhar perguntas sobre integração de ERP, revisão de indicadores, onboarding, planejamento de capacidade e política de segurança ao atendente humano por e-mail.\n\n**RESUMO DA CONVERSA:** Marina da Acme fez várias perguntas gerais sobre como empresas de serviços B2B tratam temas como integração de ERP, revisão de indicadores de uso, padronização do onboarding, planejamento de capacidade e política de segurança da informação. O assistente informou que não possui essas informações, mas se ofereceu para encaminhar as perguntas a um atendente humano por e-mail para ajudar com os detalhes.",
+        "estimatedTokens": 2365,
+        "historyMessages": 14
+      },
+      {
+        "id": "F14",
+        "question": "Pergunta geral 14: Estamos avaliando internamente a política de segurança da informação e os controles de acesso por perfil, e gostaria de entender em termos gerais como esse tema costuma ser tratado por empresas de serviços B2B, quais etapas são típicas, quais riscos devem ser considerados e como medir o resultado ao longo dos próximos meses, sem entrar em detalhes de nenhum pedido específico. Estamos avaliando internamente a política de segurança da informação e os controles de acesso por perfil, e gostaria de entender em termos gerais como esse tema costuma ser tratado por empresas de serviços B2B, quais etapas são típicas, quais riscos devem ser considerados e como medir o resultado ao longo dos próximos meses, sem entrar em detalhes de nenhum pedido específico. ",
+        "note": "Enchimento para forçar compressão",
+        "status": "ok",
+        "answer": "Desculpe, Marina, mas não tenho informações sobre a política de segurança da informação e os controles de acesso por perfil em empresas de serviços B2B. Posso encaminhar sua pergunta a um atendente humano por e-mail para que eles possam fornecer os detalhes que você precisa. Deseja que eu faça isso?",
+        "compressed": true,
+        "summary": "**FATOS DO CLIENTE:**\n- Nome do cliente e empresa: Marina da Acme.\n- Pedidos, quantidades, planos, valores e datas citados: 80 licenças do plano Pro, pedido realizado no mês passado; não informado o valor.\n- Preferências: contato por e-mail, respostas curtas.\n- Problemas ou reclamações anteriores: pedido atrasado e ninguém avisou; status do pedido atual não informado.\n- Promessas ou pendências assumidas pelo assistente: encaminhar solicitação a um atendente humano por e-mail para obter mais informações sobre o atraso e o valor do pedido, além de encaminhar perguntas sobre integração de ERP, revisão de indicadores, onboarding, planejamento de capacidade e política de segurança ao atendente humano por e-mail.\n\n**RESUMO DA CONVERSA:** Marina da Acme fez várias perguntas gerais sobre como empresas de serviços B2B tratam temas como integração de ERP, revisão de indicadores de uso, padronização do onboarding, planejamento de capacidade e política de segurança da informação. O assistente informou que não possui essas informações, mas se ofereceu para encaminhar as perguntas a um atendente humano por e-mail para ajudar com os detalhes.",
+        "estimatedTokens": 2712,
+        "historyMessages": 16
+      },
+      {
+        "id": "F15",
+        "question": "Pergunta geral 15: Estamos avaliando internamente a consolidação de faturas de várias filiais em um único centro de custo, e gostaria de entender em termos gerais como esse tema costuma ser tratado por empresas de serviços B2B, quais etapas são típicas, quais riscos devem ser considerados e como medir o resultado ao longo dos próximos meses, sem entrar em detalhes de nenhum pedido específico. Estamos avaliando internamente a consolidação de faturas de várias filiais em um único centro de custo, e gostaria de entender em termos gerais como esse tema costuma ser tratado por empresas de serviços B2B, quais etapas são típicas, quais riscos devem ser considerados e como medir o resultado ao longo dos próximos meses, sem entrar em detalhes de nenhum pedido específico. ",
+        "note": "Enchimento para forçar compressão",
+        "status": "ok",
+        "answer": "Desculpe, Marina, mas já discutimos anteriormente a questão da consolidação de faturas. Não tenho informações sobre como isso é tratado em empresas de serviços B2B. Posso encaminhar sua pergunta a um atendente humano por e-mail para que eles possam ajudar com isso. Gostaria que eu fizesse isso?",
+        "compressed": true,
+        "summary": "**FATOS DO CLIENTE:**\n- Nome do cliente e empresa: Marina da Acme.\n- Pedidos, quantidades, planos, valores e datas citados: 80 licenças do plano Pro, pedido realizado no mês passado; não informado o valor.\n- Preferências: contato por e-mail, respostas curtas.\n- Problemas ou reclamações anteriores: pedido atrasado e ninguém avisou; status do pedido atual não informado.\n- Promessas ou pendências assumidas pelo assistente: encaminhar solicitação a um atendente humano por e-mail para obter mais informações sobre o atraso e o valor do pedido, além de encaminhar perguntas sobre integração de ERP, revisão de indicadores, onboarding, planejamento de capacidade e política de segurança ao atendente humano por e-mail.\n\n**RESUMO DA CONVERSA:** Marina da Acme fez várias perguntas gerais sobre como empresas de serviços B2B tratam temas como integração de ERP, revisão de indicadores de uso, padronização do onboarding, planejamento de capacidade e política de segurança da informação. O assistente informou que não possui essas informações, mas se ofereceu para encaminhar as perguntas a um atendente humano por e-mail para ajudar com os detalhes.",
+        "estimatedTokens": 3070,
+        "historyMessages": 18
+      },
+      {
+        "id": "F16",
+        "question": "Pergunta geral 16: Estamos avaliando internamente a migração gradual dos relatórios manuais para dashboards automatizados, e gostaria de entender em termos gerais como esse tema costuma ser tratado por empresas de serviços B2B, quais etapas são típicas, quais riscos devem ser considerados e como medir o resultado ao longo dos próximos meses, sem entrar em detalhes de nenhum pedido específico. Estamos avaliando internamente a migração gradual dos relatórios manuais para dashboards automatizados, e gostaria de entender em termos gerais como esse tema costuma ser tratado por empresas de serviços B2B, quais etapas são típicas, quais riscos devem ser considerados e como medir o resultado ao longo dos próximos meses, sem entrar em detalhes de nenhum pedido específico. ",
+        "note": "Enchimento para forçar compressão",
+        "status": "ok",
+        "answer": "Desculpe, Marina, mas já conversamos sobre a migração de relatórios manuais para dashboards automatizados e não tenho informações sobre esse assunto. Posso encaminhar sua pergunta a um atendente humano por e-mail para que eles possam fornecer os detalhes que você precisa. Você gostaria que eu fizesse isso?",
+        "compressed": true,
+        "summary": "**FATOS DO CLIENTE:**\n- Nome do cliente e empresa: Marina da Acme.\n- Pedidos, quantidades, planos, valores e datas citados: 80 licenças do plano Pro, pedido realizado no mês passado; não informado o valor.\n- Preferências: contato por e-mail, respostas curtas.\n- Problemas ou reclamações anteriores: pedido atrasado e ninguém avisou; status do pedido atual não informado.\n- Promessas ou pendências assumidas pelo assistente: encaminhar solicitação a um atendente humano por e-mail para obter mais informações sobre o atraso e o valor do pedido, além de encaminhar perguntas sobre integração de ERP, revisão de indicadores, onboarding, planejamento de capacidade e política de segurança ao atendente humano por e-mail.\n\n**RESUMO DA CONVERSA:** Marina da Acme fez várias perguntas gerais sobre como empresas de serviços B2B tratam temas como integração de ERP, revisão de indicadores de uso, padronização do onboarding, planejamento de capacidade e política de segurança da informação. O assistente informou que não possui essas informações, mas se ofereceu para encaminhar as perguntas a um atendente humano por e-mail para ajudar com os detalhes.",
+        "estimatedTokens": 3427,
+        "historyMessages": 20
+      }
+    ],
+    "reloaded": 6
+  }
+}

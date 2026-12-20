@@ -57,6 +57,7 @@ while (true) {
 
     const compressedHistory = await maybeCompress(contextWindow);
     const stitchedHistory = stitchContext({
+        summary: contextWindow.getSummary(),
         recentMessages: compressedHistory
     });
 

@@ -81,10 +81,10 @@ async function ask(
   try {
     const estimatedTokens = estimateTokens(cw);
     const history = await maybeCompress(cw);
-    const compressed = history[0]?.content.startsWith("Resumo das conversas anteriores:") ?? false;
-    const summary = compressed ? history[0]!.content : undefined;
+    const summary = cw.getSummary() || undefined;
+    const compressed = summary !== undefined;
 
-    const stitched = stitchContext({ recentMessages: history });
+    const stitched = stitchContext({ summary, recentMessages: history });
     const answer = await streamProcess(stitched, createAssistentPrompt());
 
     const output = validateOutput(answer, BLOCKED_OUTPUT);
@@ -181,13 +181,13 @@ function buildReport(
   if (firstSummary) {
     lines.push(`Primeiro resumo gerado (em ${firstSummary.id}):`, fence(firstSummary.summary!));
   } else {
-    lines.push("Nenhuma compressão foi disparada (limite de 4096 tokens não atingido).");
+    lines.push("Nenhuma compressão foi disparada (janela não estourou e o limite de 4096 tokens não foi atingido).");
   }
   const t11 = b.results.find(r => r.id === "T11")!;
   lines.push("", `Resposta final T11 (nome/empresa lembrados?): ${t11.answer.replace(/\s+/g, " ")}`);
   lines.push("", "## Como interpretar a janela deslizante",
-    `Com janela de ${WINDOW_SIZE} trocas (${WINDOW_SIZE * 2} mensagens), as mensagens de enchimento empurram as primeiras trocas para fora da janela em memória. ` +
-    "Se T11 não lembrar de Marina/Acme, a causa pode ser a janela (não só a compressão). Rode com `--window=50` para isolar o efeito da compressão (com 10 trocas e entradas limitadas a 1000 caracteres, atingir 4096 tokens é difícil).");
+    `A janela guarda as últimas ${WINDOW_SIZE} trocas (${WINDOW_SIZE * 2} mensagens) literais. Quando ela estoura (ou o histórico passa de 4096 tokens), as mensagens mais antigas são resumidas e só então saem da janela; o resumo acumulado é enviado em toda chamada. ` +
+    "Assim, nome e empresa ditos no T1 continuam disponíveis em T11 mesmo depois de saírem da janela.");
   return lines.join("\n");
 }
 
