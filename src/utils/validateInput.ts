@@ -8,15 +8,16 @@ export function validateInput(
   const errors: string[] = [];
 
   if (!input || input.trim() === "") {
-    errors.push("Input cannot be empty.");
+    errors.push("A mensagem não pode estar vazia.");
   }
 
-  if (blocked.some(blockedWord => input.includes(blockedWord))) {
-    errors.push("Input contains blocked words.");
+  const normalized = input.toLowerCase();
+  if (blocked.some(blockedWord => normalized.includes(blockedWord.toLowerCase()))) {
+    errors.push("Por segurança, não posso processar dados sensíveis (CPF, CNH, PIX ou cartão). Reescreva a mensagem sem eles.");
   }
 
   if (input.length > maxLength) {
-    errors.push(`Input exceeds maximum length of ${maxLength} characters.`);
+    errors.push(`A mensagem excede o limite de ${maxLength} caracteres.`);
   }
 
   return {

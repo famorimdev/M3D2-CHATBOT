@@ -6,8 +6,8 @@ export function validateOutput(
 ): ValidationResult {
   const errors: string[] = [];
 
-  if (hallucinationSignals.some(signal => response.includes(signal))) {
-    errors.push("Output contains hallucination signal.");
+  if (hallucinationSignals.some(signal => response.toLowerCase().includes(signal.toLowerCase()))) {
+    errors.push("A resposta continha termos sensíveis e foi bloqueada.");
   }
 
   return {
