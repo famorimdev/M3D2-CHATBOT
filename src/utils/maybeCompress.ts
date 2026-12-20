@@ -10,7 +10,8 @@ export async function maybeCompress(contextWindow: ContextWindow ): Promise<Mess
         return contextWindow.getHistory()
     }
 
-    const half = Math.floor(contextWindow.getHistory().length / 2);
+    let half = Math.floor(contextWindow.getHistory().length / 2);
+    half -= half % 2;
     const messagesToKeep = contextWindow.getHistory().slice(half)
     const messagesToSummarize = contextWindow.getHistory().slice(0, half)
     

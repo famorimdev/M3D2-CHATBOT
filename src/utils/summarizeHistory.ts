@@ -21,11 +21,15 @@ export async function summarizeHistory(
     Os fatos do cliente têm prioridade sobre qualquer outro conteúdo, independentemente do tamanho das mensagens.
   `;
   
+  const transcript = messages
+    .map(m => `${m.role === "user" ? "Cliente" : "Assistente"}: ${m.content}`)
+    .join("\n\n");
+
   const response = await openApi.chat.completions.create({
     model: "gpt-4o-mini",
     messages: [
       { role: "system", content: systemPrompt },
-      ...messages
+      { role: "user", content: `Resuma a conversa abaixo seguindo as instruções.\n\n<conversa>\n${transcript}\n</conversa>` },
     ],
   });
 
