@@ -1,7 +1,6 @@
 import { streamProcess } from "./utils/stream-process.ts";
 import { ContextWindow } from "./utils/contextWindow.ts";
 
-// janela de 3 trocas (6 mensagens): a 4ª pergunta já não enxerga a 1ª
 const conversation = new ContextWindow(2);
 
 const PERSONAS = {
@@ -148,7 +147,6 @@ const contractDetails = `
  - Clausula 10: "O contratado se compromete a entregar o serviço no prazo de 30 dias."
 `;
 
-// o prompt grande vai como system: fica fora da janela e nunca é cortado
 const systemPrompt = generateContractAnalytics({
   contract: contractDetails,
   levelOfDetail: "high",

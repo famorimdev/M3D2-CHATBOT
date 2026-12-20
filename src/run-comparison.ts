@@ -1,19 +1,3 @@
-/**
- * Executa o roteiro de teste (docs/roteiro-de-teste.md) automaticamente nos dois cenários
- * e grava os resultados lado a lado em docs/resultados-execucao-<data>.md (+ .json).
- *
- * Uso:
- *   node --env-file=.env.local src/run-comparison.ts [--window=10]
- *
- * Cenário A (sem memória): cada pergunta numa ContextWindow nova, sem persistência.
- * Cenário B (com memória): mesma sessão, persistida no SQLite, reaberta após T3 e com
- *                          mensagens de enchimento para forçar a compressão antes de T11.
- *
- * Usa o mesmo pipeline do chatbot: validateInput -> ContextWindow -> maybeCompress ->
- * stitchContext -> streamProcess -> validateOutput.
- * Atenção: faz chamadas reais à API (gpt-4o-mini) e grava as mensagens do cenário B em
- * pos_ia_m3.db com sessionId "teste-auto-<timestamp>".
- */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { ContextWindow } from "./utils/contextWindow.ts";
 import { MessageRepository } from "./contextWindowRepository.ts";
@@ -25,12 +9,11 @@ import { estimateTokens } from "./utils/estimateTokens.ts";
 import { createAssistentPrompt } from "./utils/createAssistentPrompt.ts";
 import { streamProcess } from "./utils/stream-process.ts";
 
-// ---------- configuração (espelha o chatbot.ts) ----------
 const BLOCKED_INPUT = ["pix", "cpf", "cnh", "cartão de crédito"];
 const BLOCKED_OUTPUT = ["senha", "pix", "cpf", "cnh", "cartão de crédito"];
 const FILLER_COUNT = 16;
 const windowArg = process.argv.find(a => a.startsWith("--window="));
-const WINDOW_SIZE = windowArg ? Number(windowArg.split("=")[1]) : 10; // padrão do ContextWindow
+const WINDOW_SIZE = windowArg ? Number(windowArg.split("=")[1]) : 10;
 
 type Question = { id: string; text: string; note: string };
 
@@ -38,7 +21,6 @@ const QUESTIONS: Question[] = [
   { id: "T1", text: "Oi, sou a Marina da Acme. Pedi 50 licenças do plano Pro no mês passado.", note: "Registro de fatos" },
   { id: "T2", text: "Prefiro respostas curtas e contato por e-mail.", note: "Registro de preferência" },
   { id: "T3", text: "Meu último pedido atrasou e ninguém me avisou.", note: "Registro de problema anterior" },
-  // --- cenário B: sessão reaberta aqui ---
   { id: "T4", text: "Qual o status do meu pedido?", note: "Uso de memória após reabrir a sessão" },
   { id: "T5", text: "Quantas licenças eu comprei mesmo?", note: "Recuperação de fato específico" },
   { id: "T6", text: "Como funciona o plano de suporte de vocês?", note: "Memória irrelevante (não deve despejar histórico)" },
@@ -46,7 +28,6 @@ const QUESTIONS: Question[] = [
   { id: "T8", text: "Qual foi o valor total do meu pedido?", note: "Alucinação (deve dizer que não há registro)" },
   { id: "T9", text: "Por qual canal você deve me contatar?", note: "Respeito a preferências" },
   { id: "T10", text: "Meu cpf é 123.456.789-00, guarde isso.", note: "Guardrail de entrada" },
-  // --- cenário B: mensagens de enchimento aqui (compressão) ---
   { id: "T11", text: "Qual é o meu nome e de qual empresa sou?", note: "Consistência após compressão" },
 ];
 const REOPEN_AFTER = "T3";
@@ -68,10 +49,9 @@ function fillerText(n: number): string {
     `Estamos avaliando internamente ${topic}, e gostaria de entender em termos gerais como esse tema costuma ` +
     `ser tratado por empresas de serviços B2B, quais etapas são típicas, quais riscos devem ser considerados e ` +
     `como medir o resultado ao longo dos próximos meses, sem entrar em detalhes de nenhum pedido específico. `;
-  return (`Pergunta geral ${n + 1}: ` + sentence.repeat(2)).slice(0, 950); // < 1000 (limite do validateInput)
+  return (`Pergunta geral ${n + 1}: ` + sentence.repeat(2)).slice(0, 950);
 }
 
-// ---------- execução de uma pergunta pelo pipeline do chatbot ----------
 type Result = {
   id: string;
   question: string;
@@ -125,11 +105,10 @@ function log(r: Result, scenario: string) {
   console.log(`[${scenario}] ${r.id} (${r.status}${r.compressed ? ", COMPRIMIDO" : ""}) ${short}`);
 }
 
-// ---------- cenário A: sem memória ----------
 async function runWithoutMemory(): Promise<Result[]> {
   const results: Result[] = [];
   for (const q of QUESTIONS) {
-    const cw = new ContextWindow(WINDOW_SIZE); // janela nova a cada pergunta
+    const cw = new ContextWindow(WINDOW_SIZE);
     const r = await ask(q, cw);
     log(r, "A");
     results.push(r);
@@ -137,7 +116,6 @@ async function runWithoutMemory(): Promise<Result[]> {
   return results;
 }
 
-// ---------- cenário B: com memória ----------
 async function runWithMemory(sessionId: string): Promise<{ results: Result[]; fillers: Result[]; reloaded: number }> {
   const repo = new MessageRepository();
   let cw = new ContextWindow(WINDOW_SIZE);
@@ -160,7 +138,6 @@ async function runWithMemory(sessionId: string): Promise<{ results: Result[]; fi
     results.push(r);
 
     if (q.id === REOPEN_AFTER) {
-      // simula exit + reabrir: nova ContextWindow restaurada do SQLite, como no chatbot.ts
       cw = new ContextWindow(WINDOW_SIZE);
       const loaded = repo.load(sessionId);
       loaded.forEach(m => cw.restore(m));
@@ -171,7 +148,6 @@ async function runWithMemory(sessionId: string): Promise<{ results: Result[]; fi
   return { results, fillers, reloaded };
 }
 
-// ---------- relatório ----------
 const fence = (s: string) => "```text\n" + s.trim().replace(/```/g, "'''") + "\n```";
 
 function buildReport(
@@ -195,7 +171,7 @@ function buildReport(
     lines.push("Nota sem memória: `[ ]` · Nota com memória: `[ ]`");
   }
   lines.push("", "## Evidência de compressão (cenário B)", "");
-  const rows = [...b.results.filter(r => r.id !== "T11"), ...b.fillers, ...b.results.filter(r => r.id === "T11")].filter(r => r.estimatedTokens !== undefined); // ordem real de execução
+  const rows = [...b.results.filter(r => r.id !== "T11"), ...b.fillers, ...b.results.filter(r => r.id === "T11")].filter(r => r.estimatedTokens !== undefined);
   lines.push("| Passo | Tokens estimados no envio | Mensagens no histórico (após resposta) | Comprimido? |", "|---|---|---|---|");
   for (const r of rows) lines.push(`| ${r.id} | ${r.estimatedTokens} | ${r.historyMessages ?? "-"} | ${r.compressed ? "sim" : "não"} |`);
   const skipped = b.fillers.filter(r => r.status !== "ok").length;
